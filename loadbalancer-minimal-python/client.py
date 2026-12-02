@@ -6,9 +6,10 @@ from collections import Counter
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:9000/"
 COUNT = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 
-host = URL.split("://")[1].split("/")[0]
-port = 80
-path = "/"
+hostport = URL.split("://")[1].split("/")[0]
+host = hostport.split(":")[0]
+port = int(hostport.split(":")[1]) if ":" in hostport else 80
+path = "/" + "/".join(URL.split("://")[1].split("/")[1:]) if "/" in URL.split("://")[1] else "/"
 
 counts = Counter()
 for i in range(COUNT):
